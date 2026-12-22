@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yasin-gokbulut.github.io/sitemap.xml

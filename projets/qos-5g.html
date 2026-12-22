@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protéger un flux critique sur un réseau 5G | Yasin Gokbulut</title>
+<meta name="description" content="Quand le lien sature, la commande d’une grue doit passer avant le reste. Avec la priorité, la latence sous charge passe d’environ 50 ms à 0,6 ms.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#122A47">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Protéger un flux critique sur un réseau 5G | Yasin Gokbulut"><meta property="og:description" content="Quand le lien sature, la commande d’une grue doit passer avant le reste. Avec la priorité, la latence sous charge passe d’environ 50 ms à 0,6 ms.">
+<meta property="og:image" content="https://yasin-gokbulut.github.io/img/partage.png"><meta property="og:url" content="https://yasin-gokbulut.github.io/projets/qos-5g.html"><link rel="canonical" href="https://yasin-gokbulut.github.io/projets/qos-5g.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/barlow-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="projet">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="barre"><div class="large">
+<a class="nom" href="../index.html">Yasin Gokbulut</a>
+<nav aria-label="Navigation principale"><a href="../index.html#projets">Projets</a><a href="../index.html#stage">Stage</a><a href="../index.html#competences">Compétences</a><a href="../index.html#contact">Contact</a></nav>
+</div></header>
+<main id="contenu">
+<article><header class="entete"><div class="large">
+<p><a href="../index.html#projets">Tous les projets</a></p>
+<h1>Protéger un flux critique sur un réseau 5G</h1><p class="chapo">Le client est fictif : un terminal portuaire dont les grues télépilotées décrochent dès que le lien entre l’antenne et le cœur de réseau sature. Il fallait reproduire la panne, la mesurer, puis la corriger.</p>
+<dl class="fiche"><div><dt>Date</dt><dd>Décembre 2026</dd></div><div><dt>Cadre</dt><dd>SAÉ de 3e année</dd></div><div><dt>Équipe</dt><dd>4 étudiants</dd></div><div><dt>Outils</dt><dd>Open5GS, UERANSIM, Ubuntu, tc (HTB), iperf3, Wireshark</dd></div></dl>
+</div></header>
+<div class="texte"><h2>Le banc d’essai</h2>
+<p>Deux machines virtuelles Ubuntu : l’une porte le cœur 5G (Open5GS), l’autre simule l’antenne et deux terminaux (UERANSIM). Entre les deux passe le lien N3, où chaque paquet voyage dans un tunnel GTP-U. C’est sur ce lien que nous avons créé un goulot à 20 Mbit/s.</p>
+<ol class="chaine"><li class="noeud"><strong>Terminaux</strong><span>Un flux sensible, un flux massif</span></li><li class="lienreseau"><span>radio simulée</span></li><li class="noeud"><strong>Antenne (gNB)</strong><span>UERANSIM</span></li><li class="lienreseau"><span>N3, limité à 20 Mbit/s</span></li><li class="noeud"><strong>Cœur 5G (UPF)</strong><span>Open5GS</span></li></ol>
+<h2>Ma part</h2>
+<ul><li>Installation et configuration des deux machines virtuelles, du cœur 5G et de l’antenne simulée.</li><li>Mise en place du lien N3 et de deux terminaux avec chacun sa session de données.</li><li>Vérification de bout en bout, captures réseau et documentation pour que l’équipe puisse tout refaire.</li></ul>
+<p>Un coéquipier a écrit les scripts qui reconnaissent chaque flux dans le tunnel et lui donnent sa priorité.</p>
+<h2>Ce que nous avons mesuré</h2>
+<p>Vingt pings sur le flux sensible pendant que l’autre flux remplit le lien. Sans priorité, chaque paquet attend son tour dans la file. Avec la priorité, il passe devant, et le flux massif garde ses 18,4 Mbit/s.</p>
+<figure class="mesure" id="mesure"><div class="tete"><p id="mtitre"><strong>Latence du flux sensible, lien saturé</strong><br>20 pings, en millisecondes</p><button type="button" id="bascule" role="switch" aria-checked="false" hidden><span class="piste"></span>Priorité au flux sensible</button></div><div class="trace"></div><figcaption>Mesures du 11 décembre 2026 sur notre banc d’essai.</figcaption><details><summary>Voir les 20 mesures</summary><div class="defile" tabindex="0" role="group" aria-label="Tableau des mesures"><table><thead><tr><th scope="col">Ping</th><th scope="col">Sans priorité (ms)</th><th scope="col">Avec priorité (ms)</th></tr></thead><tbody><tr><td>1</td><td>52,4</td><td>0,748</td></tr><tr><td>2</td><td>42,7</td><td>0,712</td></tr><tr><td>3</td><td>51,0</td><td>0,659</td></tr><tr><td>4</td><td>54,2</td><td>0,549</td></tr><tr><td>5</td><td>45,5</td><td>0,587</td></tr><tr><td>6</td><td>52,1</td><td>0,889</td></tr><tr><td>7</td><td>43,2</td><td>0,405</td></tr><tr><td>8</td><td>45,8</td><td>0,512</td></tr><tr><td>9</td><td>53,2</td><td>0,641</td></tr><tr><td>10</td><td>40,1</td><td>1,52</td></tr><tr><td>11</td><td>49,8</td><td>0,543</td></tr><tr><td>12</td><td>53,8</td><td>0,614</td></tr><tr><td>13</td><td>42,6</td><td>0,474</td></tr><tr><td>14</td><td>49,4</td><td>0,453</td></tr><tr><td>15</td><td>53,2</td><td>0,446</td></tr><tr><td>16</td><td>45,4</td><td>0,546</td></tr><tr><td>17</td><td>51,1</td><td>0,517</td></tr><tr><td>18</td><td>45,7</td><td>0,595</td></tr><tr><td>19</td><td>47,2</td><td>0,624</td></tr><tr><td>20</td><td>51,6</td><td>0,561</td></tr></tbody></table></div></details></figure>
+<figure class=""><a href="../img/5g-wireshark.webp" aria-label="Agrandir : Capture Wireshark d’un ping encapsulé dans GTP-U, avec l’identifiant de tunnel visible"><img src="../img/5g-wireshark.webp" width="1271" height="754" alt="Capture Wireshark d’un ping encapsulé dans GTP-U, avec l’identifiant de tunnel visible" loading="lazy"></a><figcaption>Un ping vu sur le lien N3 : Wireshark montre l’en-tête GTP-U et l’identifiant du tunnel (TEID), qui sert à reconnaître le flux.</figcaption></figure>
+<figure class=""><a href="../img/5g-session.webp" aria-label="Agrandir : Journal du terminal simulé, de l’enregistrement à la session de données établie"><img src="../img/5g-session.webp" width="1265" height="600" alt="Journal du terminal simulé, de l’enregistrement à la session de données établie" loading="lazy"></a><figcaption>Le terminal simulé s’enregistre sur le réseau, puis obtient sa session de données.</figcaption></figure>
+<h2>Ce que j’en retiens</h2>
+<p>Une priorité ne sert que si l’on sait reconnaître le bon flux. Dans un tunnel, l’adresse visible à l’extérieur est la même pour tout le monde : il faut regarder à l’intérieur.</p></div></article>
+<nav class="suite large" aria-label="Autres projets"><a href="fibre-optique.html"><span>Projet précédent</span>Envoyer un message par la lumière</a><a href="securiser-si.html"><span>Projet suivant</span>Sécuriser le réseau d’une entreprise</a></nav>
+</main>
+<footer id="contact" class="contact"><div class="large">
+<h2>Un stage à proposer&nbsp;?</h2>
+<p>Je suis disponible 16 semaines à partir de début mars 2027. Le plus simple est de m’écrire.</p>
+<div class="actions"><a class="bouton" href="mailto:yasingkb.pro@gmail.com?subject=Stage%20mars%202027">yasingkb.pro@gmail.com</a><a class="lien" href="https://www.linkedin.com/in/yasin-gokbulut-391493344" rel="me noopener" target="_blank">Mon profil LinkedIn</a><a class="lien" href="../CV_Yasin_GOKBULUT.pdf" download>Télécharger mon CV (PDF)</a></div>
+</div></footer>
+</body>
+</html>

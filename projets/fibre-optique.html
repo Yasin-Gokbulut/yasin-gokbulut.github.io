@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Envoyer un message par la lumière | Yasin Gokbulut</title>
+<meta name="description" content="Deux cartes Arduino, une LED, une fibre plastique et une photodiode : huit bits transmis et reçus sans erreur.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#122A47">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Envoyer un message par la lumière | Yasin Gokbulut"><meta property="og:description" content="Deux cartes Arduino, une LED, une fibre plastique et une photodiode : huit bits transmis et reçus sans erreur.">
+<meta property="og:image" content="https://yasin-gokbulut.github.io/img/partage.png"><meta property="og:url" content="https://yasin-gokbulut.github.io/projets/fibre-optique.html"><link rel="canonical" href="https://yasin-gokbulut.github.io/projets/fibre-optique.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/barlow-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="projet">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="barre"><div class="large">
+<a class="nom" href="../index.html">Yasin Gokbulut</a>
+<nav aria-label="Navigation principale"><a href="../index.html#projets">Projets</a><a href="../index.html#stage">Stage</a><a href="../index.html#competences">Compétences</a><a href="../index.html#contact">Contact</a></nav>
+</div></header>
+<main id="contenu">
+<article><header class="entete"><div class="large">
+<p><a href="../index.html#projets">Tous les projets</a></p>
+<h1>Envoyer un message par la lumière</h1><p class="chapo">Fabriquer une liaison optique complète, de l’émetteur au récepteur, et comprendre à l’oscilloscope ce qui se passe à chaque étape.</p>
+<dl class="fiche"><div><dt>Date</dt><dd>1re année</dd></div><div><dt>Cadre</dt><dd>SAÉ 22</dd></div><div><dt>Équipe</dt><dd>Binôme</dd></div><div><dt>Outils</dt><dd>Arduino, fibre optique plastique, oscilloscope</dd></div></dl>
+</div></header>
+<div class="texte"><ol class="chaine"><li class="noeud"><strong>Arduino émetteur</strong><span>LED SFH757V</span></li><li class="lienreseau"><span>fibre plastique</span></li><li class="noeud"><strong>Photodiode</strong><span>SFH250V</span></li><li class="lienreseau"><span>signal électrique</span></li><li class="noeud"><strong>Arduino récepteur</strong><span>Décode les bits</span></li></ol>
+<h2>Le principe</h2>
+<p>La LED clignote à deux vitesses : 500 fois par seconde pour un 0, 2 500 fois pour un 1. Chaque bit dure 20 ms. De l’autre côté, le récepteur mesure la fréquence : au-dessus de 1 500 Hz c’est un 1, en dessous c’est un 0.</p>
+<div class="bits" id="bits" role="img" aria-label="Signal du message 01011010 : clignotement lent pour 0, rapide pour 1"></div>
+<figure class="petite"><a href="../img/fibre-emetteur.webp" aria-label="Agrandir : Carte Arduino avec la LED émettrice et la fibre plastique branchée"><img src="../img/fibre-emetteur.webp" width="365" height="327" alt="Carte Arduino avec la LED émettrice et la fibre plastique branchée" loading="lazy"></a><figcaption>L’émetteur : la LED et la fibre, montées sur la carte Arduino.</figcaption></figure>
+<figure class=""><a href="../img/fibre-oscillo.webp" aria-label="Agrandir : Signal carré affiché sur un oscilloscope Tektronix"><img src="../img/fibre-oscillo.webp" width="598" height="319" alt="Signal carré affiché sur un oscilloscope Tektronix" loading="lazy"></a><figcaption>Le signal carré observé à l’oscilloscope.</figcaption></figure>
+<figure class=""><a href="../img/fibre-code.webp" aria-label="Agrandir : Code Arduino de l’émetteur"><img src="../img/fibre-code.webp" width="645" height="791" alt="Code Arduino de l’émetteur" loading="lazy"></a><figcaption>Le programme de l’émetteur.</figcaption></figure>
+<h2>Le résultat</h2>
+<p>Le message 01011010, la lettre Z en ASCII, arrive sans erreur. Deux points nous ont demandé du travail : bien choisir le seuil de détection, et ne pas plier la fibre, qui perd alors une partie de la lumière.</p></div></article>
+<nav class="suite large" aria-label="Autres projets"><a href="identites.html"><span>Projet précédent</span>Automatiser les comptes, de l’embauche au départ</a><a href="qos-5g.html"><span>Projet suivant</span>Protéger un flux critique sur un réseau 5G</a></nav>
+</main>
+<footer id="contact" class="contact"><div class="large">
+<h2>Un stage à proposer&nbsp;?</h2>
+<p>Je suis disponible 16 semaines à partir de début mars 2027. Le plus simple est de m’écrire.</p>
+<div class="actions"><a class="bouton" href="mailto:yasingkb.pro@gmail.com?subject=Stage%20mars%202027">yasingkb.pro@gmail.com</a><a class="lien" href="https://www.linkedin.com/in/yasin-gokbulut-391493344" rel="me noopener" target="_blank">Mon profil LinkedIn</a><a class="lien" href="../CV_Yasin_GOKBULUT.pdf" download>Télécharger mon CV (PDF)</a></div>
+</div></footer>
+</body>
+</html>

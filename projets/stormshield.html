@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configurer un pare-feu Stormshield de A à Z | Yasin Gokbulut</title>
+<meta name="description" content="Du boîtier en configuration d’usine à une politique complète : NAT, serveurs publiés, 17 règles de filtrage et lecture des journaux.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#122A47">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Configurer un pare-feu Stormshield de A à Z | Yasin Gokbulut"><meta property="og:description" content="Du boîtier en configuration d’usine à une politique complète : NAT, serveurs publiés, 17 règles de filtrage et lecture des journaux.">
+<meta property="og:image" content="https://yasin-gokbulut.github.io/img/partage.png"><meta property="og:url" content="https://yasin-gokbulut.github.io/projets/stormshield.html"><link rel="canonical" href="https://yasin-gokbulut.github.io/projets/stormshield.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/barlow-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="projet">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="barre"><div class="large">
+<a class="nom" href="../index.html">Yasin Gokbulut</a>
+<nav aria-label="Navigation principale"><a href="../index.html#projets">Projets</a><a href="../index.html#stage">Stage</a><a href="../index.html#competences">Compétences</a><a href="../index.html#contact">Contact</a></nav>
+</div></header>
+<main id="contenu">
+<article><header class="entete"><div class="large">
+<p><a href="../index.html#projets">Tous les projets</a></p>
+<h1>Configurer un <span class="nb">pare-feu</span> Stormshield de A à Z</h1><p class="chapo">Un pare-feu neuf, une entreprise à protéger : il faut donner Internet aux postes, publier les serveurs, et fermer tout le reste.</p>
+<dl class="fiche"><div><dt>Date</dt><dd>Octobre 2026</dd></div><div><dt>Cadre</dt><dd>Travaux pratiques de 3e année</dd></div><div><dt>Équipe</dt><dd>Binôme</dd></div><div><dt>Outils</dt><dd>Stormshield SNS, NAT, filtrage, IPS, journaux</dd></div></dl>
+</div></header>
+<div class="texte"><h2>Les étapes</h2>
+<ol><li>Prise en main depuis la configuration d’usine : accès administrateur, journaux, sauvegarde.</li><li>Création des objets réseau, des interfaces et des routes.</li><li>NAT : sortie des postes derrière une seule adresse, une adresse publique dédiée pour les serveurs mail et FTP, redirection de port pour le web.</li><li>Politique de filtrage en trois blocs : trafic sortant, interne et entrant. Tout le reste est bloqué.</li><li>Tests depuis un poste interne et lecture des journaux.</li></ol>
+<figure class=""><a href="../img/stormshield-filtrage.webp" aria-label="Agrandir : Politique de filtrage Stormshield avec 17 règles réparties en trafics sortants, internes et entrants"><img src="../img/stormshield-filtrage.webp" width="968" height="853" alt="Politique de filtrage Stormshield avec 17 règles réparties en trafics sortants, internes et entrants" loading="lazy"></a><figcaption>La politique finale : 17 règles, classées par sens de trafic.</figcaption></figure>
+<h2>Les tests</h2>
+<p>Une règle n’est finie que lorsqu’elle a été essayée. Le serveur mail répond bien sur son adresse publique, et les connexions FTP d’un poste interdit sont bloquées et tracées.</p>
+<figure class="petite"><a href="../img/stormshield-tests.webp" aria-label="Agrandir : Connexion telnet au serveur mail sur le port 25, réponse du serveur Postfix"><img src="../img/stormshield-tests.webp" width="484" height="186" alt="Connexion telnet au serveur mail sur le port 25, réponse du serveur Postfix" loading="lazy"></a><figcaption>Le serveur mail joint par son adresse publique, port 25.</figcaption></figure>
+<figure class=""><a href="../img/stormshield-logs.webp" aria-label="Agrandir : Journal Stormshield montrant les tentatives FTP bloquées"><img src="../img/stormshield-logs.webp" width="869" height="431" alt="Journal Stormshield montrant les tentatives FTP bloquées" loading="lazy"></a><figcaption>Le journal : chaque tentative FTP du poste interdit est bloquée.</figcaption></figure>
+<h2>La limite</h2>
+<p>Le blocage par pays et par service web est configuré, mais je n’ai pas pu le vérifier jusqu’au bout : le labo n’avait pas d’accès à Internet.</p></div></article>
+<nav class="suite large" aria-label="Autres projets"><a href="securiser-si.html"><span>Projet précédent</span>Sécuriser le réseau d’une entreprise</a><a href="caldera.html"><span>Projet suivant</span>Simuler une attaque pour mieux la détecter</a></nav>
+</main>
+<footer id="contact" class="contact"><div class="large">
+<h2>Un stage à proposer&nbsp;?</h2>
+<p>Je suis disponible 16 semaines à partir de début mars 2027. Le plus simple est de m’écrire.</p>
+<div class="actions"><a class="bouton" href="mailto:yasingkb.pro@gmail.com?subject=Stage%20mars%202027">yasingkb.pro@gmail.com</a><a class="lien" href="https://www.linkedin.com/in/yasin-gokbulut-391493344" rel="me noopener" target="_blank">Mon profil LinkedIn</a><a class="lien" href="../CV_Yasin_GOKBULUT.pdf" download>Télécharger mon CV (PDF)</a></div>
+</div></footer>
+</body>
+</html>

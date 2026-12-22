@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relier trois sites d’une même entreprise | Yasin Gokbulut</title>
+<meta name="description" content="Paris, Lyon et Marseille reliés en OSPF dans GNS3, avec un pare-feu, des VLAN par service et une DMZ qui ne voit pas le réseau interne.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#122A47">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Relier trois sites d’une même entreprise | Yasin Gokbulut"><meta property="og:description" content="Paris, Lyon et Marseille reliés en OSPF dans GNS3, avec un pare-feu, des VLAN par service et une DMZ qui ne voit pas le réseau interne.">
+<meta property="og:image" content="https://yasin-gokbulut.github.io/img/partage.png"><meta property="og:url" content="https://yasin-gokbulut.github.io/projets/multi-sites.html"><link rel="canonical" href="https://yasin-gokbulut.github.io/projets/multi-sites.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/barlow-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="projet">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="barre"><div class="large">
+<a class="nom" href="../index.html">Yasin Gokbulut</a>
+<nav aria-label="Navigation principale"><a href="../index.html#projets">Projets</a><a href="../index.html#stage">Stage</a><a href="../index.html#competences">Compétences</a><a href="../index.html#contact">Contact</a></nav>
+</div></header>
+<main id="contenu">
+<article><header class="entete"><div class="large">
+<p><a href="../index.html#projets">Tous les projets</a></p>
+<h1>Relier trois sites d’une même entreprise</h1><p class="chapo">FightZone Distribution est une entreprise fictive qui vend des accessoires de sport de combat. Nous avons écrit son cahier des charges, conçu son réseau, puis monté une maquette.</p>
+<dl class="fiche"><div><dt>Date</dt><dd>2e année</dd></div><div><dt>Cadre</dt><dd>SAÉ 3.03</dd></div><div><dt>Équipe</dt><dd>Binôme</dd></div><div><dt>Outils</dt><dd>GNS3, routeurs et switchs Cisco, pfSense, OSPF, VLAN</dd></div></dl>
+</div></header>
+<div class="texte"><h2>La maquette</h2>
+<p>Chaque site a son routeur interne et son routeur vers l’extérieur, tous reliés à un routeur central. OSPF distribue les routes : ajouter un réseau à Lyon le rend joignable depuis Paris sans rien écrire à la main.</p>
+<figure class=""><a href="../img/multisites-gns3.webp" aria-label="Agrandir : Maquette GNS3 : site de Paris avec son switch, son pare-feu pfSense et les routeurs vers Marseille"><img src="../img/multisites-gns3.webp" width="655" height="585" alt="Maquette GNS3 : site de Paris avec son switch, son pare-feu pfSense et les routeurs vers Marseille" loading="lazy"></a><figcaption>Une partie de la maquette dans GNS3 : le site de Paris, le pare-feu et la route vers Marseille.</figcaption></figure>
+<figure class=""><a href="../img/multisites-ospf.webp" aria-label="Agrandir : Table de routage du routeur central avec les routes apprises par OSPF"><img src="../img/multisites-ospf.webp" width="583" height="468" alt="Table de routage du routeur central avec les routes apprises par OSPF" loading="lazy"></a><figcaption>La table du routeur central : les réseaux des trois sites sont appris par OSPF.</figcaption></figure>
+<h2>La séparation des services</h2>
+<p>Administration, ressources humaines, stock et DMZ ont chacun leur VLAN. pfSense publie le site web par une redirection du port 80 et empêche la DMZ d’entrer dans le réseau interne.</p>
+<figure class=""><a href="../img/multisites-vlan.webp" aria-label="Agrandir : Résultat de show vlan brief sur le switch de Paris"><img src="../img/multisites-vlan.webp" width="565" height="243" alt="Résultat de show vlan brief sur le switch de Paris" loading="lazy"></a><figcaption>Les VLAN du switch de Paris.</figcaption></figure>
+<figure class="petite"><a href="../img/multisites-isolation.webp" aria-label="Agrandir : Trois pings sans réponse depuis la DMZ vers le réseau interne"><img src="../img/multisites-isolation.webp" width="278" height="82" alt="Trois pings sans réponse depuis la DMZ vers le réseau interne" loading="lazy"></a><figcaption>Depuis la DMZ, un poste interne ne répond pas : c’est le comportement voulu.</figcaption></figure>
+<h2>Maquette et conception</h2>
+<p>Le SD-WAN, la qualité de service et la réplication entre sites figurent dans le dossier de conception. Ils n’ont pas été montés dans la maquette.</p></div></article>
+<nav class="suite large" aria-label="Autres projets"><a href="caldera.html"><span>Projet précédent</span>Simuler une attaque pour mieux la détecter</a><a href="identites.html"><span>Projet suivant</span>Automatiser les comptes, de l’embauche au départ</a></nav>
+</main>
+<footer id="contact" class="contact"><div class="large">
+<h2>Un stage à proposer&nbsp;?</h2>
+<p>Je suis disponible 16 semaines à partir de début mars 2027. Le plus simple est de m’écrire.</p>
+<div class="actions"><a class="bouton" href="mailto:yasingkb.pro@gmail.com?subject=Stage%20mars%202027">yasingkb.pro@gmail.com</a><a class="lien" href="https://www.linkedin.com/in/yasin-gokbulut-391493344" rel="me noopener" target="_blank">Mon profil LinkedIn</a><a class="lien" href="../CV_Yasin_GOKBULUT.pdf" download>Télécharger mon CV (PDF)</a></div>
+</div></footer>
+</body>
+</html>
