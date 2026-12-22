@@ -8,6 +8,9 @@ const zone = document.getElementById("cablage");
 if (zone) {
   const svg = zone.querySelector(".cables"), grille = zone.querySelector(".cartes");
   const cables = [];
+  /* Le cable jaune continue du port libre jusqu'a la baie du bureau. */
+  const arrivee = document.getElementById("arrivee"), suite = el("g", { class: "jaune" }, svg);
+  const suites = [el("path", { class: "ombre" }, suite), el("path", { class: "gaine" }, suite)];
   for (let i = 0; i < 8; i++) {
     const g = el("g", i === 7 ? { class: "jaune" } : {}, svg);
     cables.push({
@@ -36,7 +39,13 @@ if (zone) {
       c.broches.setAttribute("d", [1, 2, 3, 4, 5].map(n => `M${px - lp / 2 + n * lp / 6} ${py}v${hp * .45}M${jx - e / 2 + n * e / 6} ${jy - e / 2}v${e * .45}`).join(""));
     }
   };
-  poser();
+  const prolonger = () => {
+    const z = zone.getBoundingClientRect(), l = cables[7].carte.getBoundingClientRect(), a = arrivee.getBoundingClientRect();
+    const x = a.left - z.left, y0 = l.bottom - z.top, y1 = a.top - z.top + 2, x0 = Math.max(l.left - z.left + 30, Math.min(l.right - z.left - 30, x)), m = (y0 + y1) / 2;
+    for (const p of suites) p.setAttribute("d", `M${x0} ${y0}C${x0} ${m} ${x} ${m} ${x} ${y1}`);
+  };
+  poser(); prolonger();
+  new ResizeObserver(prolonger).observe(document.body);
   new ResizeObserver(poser).observe(zone);
   document.fonts.ready.then(poser);
 
@@ -70,10 +79,31 @@ if (zone) {
   };
   for (const c of cables) for (const x of [c.port, c.carte]) {
     const on = () => { for (const y of [c.g, c.port, c.carte]) y.classList.add("actif"); svg.append(c.g); c.i === 7 ? brancher(c, 0) : paquet(c); };
-    const off = () => { for (const y of [c.g, c.port, c.carte]) y.classList.remove("actif"); if (c.i === 7) brancher(c, 1); };
+    const off = () => { if (c.i === 7 && document.getElementById("libre").open) return; for (const y of [c.g, c.port, c.carte]) y.classList.remove("actif"); if (c.i === 7) brancher(c, 1); };
     x.addEventListener("pointerenter", on); x.addEventListener("pointerleave", off);
     x.addEventListener("focusin", ev => ev.target.matches(":focus-visible") && on()); x.addEventListener("focusout", off);
   }
+
+  /* Port libre : le cable se branche et une fenetre s'ouvre, sans quitter l'endroit de la page. */
+  const fen = document.getElementById("libre"), c7 = cables[7];
+  for (const a of [c7.port, c7.carte.querySelector("a")]) a.addEventListener("click", ev => {
+    ev.preventDefault();
+    for (const y of [c7.g, c7.port, c7.carte]) y.classList.add("actif");
+    brancher(c7, 0);
+    setTimeout(() => fen.showModal(), calme.matches ? 0 : 320);
+  });
+  fen.querySelector(".fermer").addEventListener("click", () => fen.close());
+  fen.addEventListener("click", ev => { if (ev.target === fen) { const r = fen.getBoundingClientRect(); if (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom) fen.close(); } });
+  fen.addEventListener("close", () => { for (const y of [c7.g, c7.port, c7.carte]) y.classList.remove("actif"); brancher(c7, 1); });
+
+  /* Stage : chaque mission montre sa place dans le bureau. */
+  const plan = document.querySelector(".plan"), missions = [...document.querySelectorAll(".missions li")];
+  const viser = li => {
+    for (const m of missions) m.classList.toggle("vu", m === li);
+    plan.classList.toggle("vise", !!li);
+    for (const g of plan.querySelectorAll("g[data-k]")) g.classList.toggle("vu", !!li && (g.dataset.k === li.dataset.k || (li.dataset.k === "wifi" && g.dataset.k === "baie")));
+  };
+  for (const m of missions) { m.addEventListener("pointerenter", () => viser(m)); m.addEventListener("pointerleave", () => viser(null)); }
 }
 
 /* Fiche 5G : les 20 mesures, avec et sans priorite. Les valeurs viennent du tableau de la page. */
@@ -81,7 +111,7 @@ const mesure = document.getElementById("mesure");
 if (mesure) {
   const lignes = [...mesure.querySelectorAll("tbody tr")].map(tr => [...tr.cells].slice(1).map(c => parseFloat(c.textContent.replace(",", "."))));
   const med = s => { const a = lignes.map(l => l[s]).sort((x, y) => x - y); return (a[9] + a[10]) / 2; };
-  const S = [{ nom: "Sans priorité", coul: "#C2660A" }, { nom: "Avec priorité", coul: "#1F6FB5" }];
+  const S = [{ nom: "Sans priorité", coul: "#D97A28" }, { nom: "Avec priorité", coul: "#3D8FD1" }];
   const boite = mesure.querySelector(".trace"), btn = document.getElementById("bascule");
   const bulle = document.createElement("div"); bulle.className = "bulle"; bulle.hidden = true;
   btn.hidden = false;
@@ -91,14 +121,14 @@ if (mesure) {
     const W = boite.clientWidth || 640, H = 270, g = 34, dr = 12, h = 28, b = 34;
     const X = i => g + i * (W - g - dr) / 19, Y = v => h + (60 - v) * (H - h - b) / 60;
     const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-labelledby": "mtitre" });
-    for (const v of [0, 20, 40, 60]) { el("line", { x1: g, x2: W - dr, y1: Y(v), y2: Y(v), stroke: v ? "#E3E9F0" : "#9AA9BB" }, svg); el("text", { x: g - 8, y: Y(v) + 5, "text-anchor": "end" }, svg).textContent = v; }
+    for (const v of [0, 20, 40, 60]) { el("line", { x1: g, x2: W - dr, y1: Y(v), y2: Y(v), stroke: v ? "#3B5F8A" : "#8FA6C2" }, svg); el("text", { x: g - 8, y: Y(v) + 5, "text-anchor": "end" }, svg).textContent = v; }
     for (const i of [0, 4, 9, 14, 19]) el("text", { x: X(i), y: H - 10, "text-anchor": "middle" }, svg).textContent = i + 1;
-    const ligne = (val, coul, op) => { el("path", { d: "M" + lignes.map((l, i) => `${X(i)} ${Y(val(l))}`).join("L"), fill: "none", stroke: coul, "stroke-width": 2, "stroke-linejoin": "round", opacity: op }, svg); if (op === 1) lignes.forEach((l, i) => el("circle", { cx: X(i), cy: Y(val(l)), r: 4, fill: coul, stroke: "#fff", "stroke-width": 1.5 }, svg)); };
-    if (k > 0) ligne(l => l[0], S[0].coul, .35);
+    const ligne = (val, coul, op) => { el("path", { d: "M" + lignes.map((l, i) => `${X(i)} ${Y(val(l))}`).join("L"), fill: "none", stroke: coul, "stroke-width": 2, "stroke-linejoin": "round", opacity: op }, svg); if (op === 1) lignes.forEach((l, i) => el("circle", { cx: X(i), cy: Y(val(l)), r: 4, fill: coul, stroke: "#1D3A5F", "stroke-width": 1.5 }, svg)); };
+    if (k > 0) ligne(l => l[0], S[0].coul, .55);
     ligne(l => l[0] + (l[1] - l[0]) * k, k < .5 ? S[0].coul : S[1].coul, 1);
     const etiq = (s, y) => { const t = el("text", { x: g + 6, y, class: "val" }, svg); t.textContent = `${S[s].nom} : médiane ${fr(med(s), 1)} ms`; };
     if (k === 0) etiq(0, Y(36)); else if (k === 1) { etiq(0, Y(36)); etiq(1, Y(1) - 16); }
-    const vise = el("line", { y1: h, y2: H - b, stroke: "#50627A", "stroke-dasharray": "3 3", visibility: "hidden" }, svg);
+    const vise = el("line", { y1: h, y2: H - b, stroke: "#C9D6E6", "stroke-dasharray": "3 3", visibility: "hidden" }, svg);
     svg.addEventListener("pointermove", ev => {
       const r = svg.getBoundingClientRect(), i = Math.max(0, Math.min(19, Math.round(((ev.clientX - r.left) * W / r.width - g) / ((W - g - dr) / 19))));
       vise.setAttribute("x1", X(i)); vise.setAttribute("x2", X(i)); vise.setAttribute("visibility", "visible");
@@ -128,7 +158,7 @@ if (bits) {
     const c = v === "1" ? 10 : 2, l = lb / c / 2;
     for (let i = 0; i < c; i++) { const x = n * lb + i * 2 * l; d += `V40H${x + l}V90H${x + 2 * l}`; }
     const t = el("text", { x: n * lb + lb / 2, y: 24, "text-anchor": "middle" }, svg); t.textContent = v; t.style.fontSize = "22px"; t.style.fontWeight = 700;
-    if (n) el("line", { x1: n * lb, x2: n * lb, y1: 8, y2: 100, stroke: "#D5DEE9" }, svg);
+    if (n) el("line", { x1: n * lb, x2: n * lb, y1: 8, y2: 100, stroke: "#3B5F8A" }, svg);
   });
-  el("path", { d, fill: "none", stroke: "#1F6FB5", "stroke-width": 2.5 }, svg);
+  el("path", { d, fill: "none", stroke: "#5AA9E6", "stroke-width": 2.5 }, svg);
 }
