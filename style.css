@@ -30,11 +30,21 @@ dt{font-weight:700}dd{margin:0}
 .accueil,.entete{background:var(--nuit);color:var(--brume)}
 .accueil h1,.accueil h2,.accueil h3,.entete h1{color:#fff}
 .accueil a,.entete a{color:#fff}
-.intro{display:grid;grid-template-columns:1fr 288px;gap:4rem;align-items:center;padding-block:2.75rem 3rem}
+.intro{display:grid;grid-template-columns:1fr clamp(210px,26vw,300px);column-gap:3rem;padding-block:2.5rem 2.5rem}
+.qui{align-self:center;padding-bottom:1.8rem}
+.intro h1{font-size:clamp(2.9rem,7.6vw,6rem);line-height:1;letter-spacing:-.025em}
+.demande{grid-column:1/-1;background:var(--jaune);color:var(--creux);border-radius:8px 0 8px 8px;padding:1.7rem 2.2rem 1.8rem;display:grid;grid-template-columns:1fr auto;gap:1.2rem 3rem;align-items:center}
+.quoi{font-weight:700;font-size:clamp(1.65rem,3.5vw,2.6rem);line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
+.quoi+p{margin-top:.5rem;font-size:1.25rem}
+.demande .actions{margin:0;display:grid;grid-template-columns:auto auto;gap:.9rem 1.6rem;justify-items:center}
+.demande .bouton{grid-column:1/-1}
+.accueil .demande a{color:var(--creux)}.accueil .demande a.bouton{background:var(--nuit);color:#fff}.accueil .demande a.bouton:hover{background:var(--panneau)}
+.demande :focus-visible{outline-color:var(--nuit)}
 h1{font-size:clamp(2.5rem,6.4vw,4.5rem);letter-spacing:-.015em}
 .chapo{font-size:clamp(1.25rem,2.3vw,1.6rem);line-height:1.35;color:#fff;margin-block:1.1rem;max-width:32em;text-wrap:pretty}
-.intro p:not(.chapo){max-width:38em}
-.portrait{border-radius:6px;width:288px}
+.qui .chapo{text-wrap:balance}
+.qui p:not(.chapo){max-width:34em}
+.portrait{border-radius:8px 8px 0 0;width:100%;align-self:end;aspect-ratio:1/1.08;object-fit:cover;object-position:50% 18%}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.8rem;margin-top:1.8rem}
 a.bouton{background:var(--jaune);color:var(--creux);font-weight:700;text-decoration:none;padding:.75rem 1.4rem;border-radius:5px;overflow-wrap:anywhere}
 a.bouton:hover{background:#FFCB66}
@@ -124,11 +134,12 @@ a.bouton:hover{background:#FFCB66}
 .plaques strong{display:block;color:#fff;font-size:1.15rem}
 .plaques>div:first-child li{display:block}
 .signal{width:52px;height:auto}
+.plaques a{display:block;color:#fff;font-size:1rem;padding-block:.15rem}.plaques li{align-items:flex-start}
 
 .contact{background:var(--jaune);color:var(--creux);padding-block:4rem 4.5rem}
 .contact h2{color:var(--creux);font-size:clamp(2rem,4.6vw,3.2rem)}
 .contact a{color:var(--creux)}
-.contact p{margin-top:.8rem;font-size:1.25rem}
+.contact p{margin-top:.8rem;font-size:1.25rem}.contact .autrescv{font-size:1.125rem;margin-top:1.3rem}
 .contact :focus-visible{outline-color:var(--nuit)}
 .contact a.bouton{background:var(--nuit);color:#fff}.contact a.bouton:hover{background:var(--panneau)}
 .coord{display:flex;flex-wrap:wrap;gap:1.2rem 3.5rem;margin-top:2rem}
@@ -204,12 +215,12 @@ details{margin-top:.8rem}summary{cursor:pointer;color:#fff}
  .large,.texte{width:calc(100% - 2.25rem)}
  .barre{position:static}html{scroll-padding-top:1rem}.fiche{grid-template-columns:1fr 1fr}
  .barre .large{padding-block:.5rem;gap:0 1rem}.barre nav{gap:1.1rem;font-size:1rem}
- .intro{grid-template-columns:1fr 130px;gap:1.2rem;padding-block:1.6rem 2rem;align-items:start}
- .intro>div{display:contents}
- .intro h1{align-self:center}
- .portrait{width:130px;grid-column:2;grid-row:1}
- .intro .chapo{margin:0}.intro .chapo,.intro p,.intro .actions{grid-column:1/-1}
- .intro .actions{margin-top:.2rem}
+ .intro{grid-template-columns:1fr 34vw;column-gap:1rem;padding-block:1.4rem 2rem}
+ .qui{display:contents}.intro h1{align-self:center;font-size:clamp(2.35rem,11.4vw,4.6rem)}
+ .portrait{grid-column:2;grid-row:1;margin:0;border-radius:8px}
+ .intro .chapo,.qui p{grid-column:1/-1}.intro .chapo{margin:1.1rem 0 0}.qui p:not(.chapo){order:3;margin-top:1.3rem}
+ .demande{order:2;border-radius:8px;grid-template-columns:1fr;padding:1.3rem 1.3rem 1.5rem;margin-top:1.2rem}
+ .quoi+p{font-size:1.125rem}.demande .actions{justify-content:start;justify-items:start}
  .switch{padding:.8rem .7rem .9rem}.ports{gap:0}.etiq{display:none}.prise{width:30px;height:27px}
  .o7{order:1}.o6{order:2}.o5{order:3}.o4{order:4}.o3{order:5}.o2{order:6}.o1{order:7}.o0{order:8}
  .cables .ombre{stroke-width:5}.cables .gaine{stroke-width:3}
